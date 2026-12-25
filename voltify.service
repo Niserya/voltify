@@ -1,0 +1,16 @@
+[Unit]
+Description=Voltify
+After=network.target
+
+[Service]
+User=voltify
+WorkingDirectory=/opt/voltify
+ExecStart=/usr/bin/node server.js
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/voltify/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
